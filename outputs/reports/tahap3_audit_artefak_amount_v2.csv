@@ -1,0 +1,4 @@
+model,data_uji,positif,test_roc_auc,test_pr_auc,catatan
+Model Lama (Masih Ada Artefak Amount<=0/NaN),"Test Penuh (1036 kasus, termasuk 50 NaN)",147,0.6974,0.5113,Menggelembung karena XGBoost memakai split cabang NaN (bocor)
+Model Lama (Masih Ada Artefak Amount<=0/NaN),"Test Bersih (986 kasus, Amount > 0)",97,0.5415,0.1248,Anjlok saat 50 artefak NaN dihapus dari data uji
+Model v2 Baru (Dilatih Ulang Bebas Artefak Amount<=0),"Test Bersih (986 kasus, Amount > 0)",97,0.5674,0.1381,100% bebas contekan NaN; hasil jujur batas informasi Prefix 1

@@ -1,0 +1,5 @@
+model_name,sop_fitness,sop_precision,sop_f1_score,full_log_fitness,full_log_precision,generalization,simplicity,composite_sop_score,num_places,num_transitions,num_arcs
+Inductive Mining (Upgraded nt=0.10),1.0,0.5,0.6667,0.9733,0.6427,0.9164,0.7231,0.7795,19,28,56
+Heuristic Mining (Upgraded dt=0.99),0.9065,0.5023,0.6464,0.8918,0.9772,0.9437,0.6757,0.7282,10,15,31
+Heuristic Mining (Baseline dt=0.50),0.9182,0.4302,0.5859,0.918,0.9541,0.8269,0.6056,0.7005,16,27,57
+Inductive Mining (Baseline nt=0.00),1.0,0.1793,0.3041,1.0,0.4007,0.9143,0.6078,0.6539,24,38,82

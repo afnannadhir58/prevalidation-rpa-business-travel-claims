@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deklarasi Perjalanan Dinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Soft iOS Light Backdrop -->
+  <div class="ios-backdrop" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <!-- Floating Frosted Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <strong>Deklarasi Dinas</strong>
+      </div>
+
+      <nav class="segmented-nav" aria-label="Navigasi">
+        <button type="button" class="nav-tab active" data-view="demo-view">Pengajuan &amp; Monitor</button>
+        <button type="button" class="nav-tab" data-view="dataset-view">Data Uji BPI 2020</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="serverStatusPill" class="conn-status checking">
+          <i class="conn-dot"></i>
+          <span class="conn-label">Memeriksa...</span>
+        </span>
+        <button type="button" class="glass-btn" id="openSettingsBtn">Pengaturan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- ================================================================
+         VIEW 1: PENGAJUAN (KIRI) & MONITOR PROSES CAUSAL-ONLY RPA (KANAN)
+         ================================================================ -->
+    <section id="demo-view" class="view-section active">
+      <div class="container">
+        <div class="preset-bar" role="group" aria-label="Skenario demo">
+          <span class="preset-bar__label">Skenario:</span>
+          <button type="button" class="preset-btn" data-preset="lengkap">Berkas Lengkap</button>
+          <button type="button" class="preset-btn" data-preset="kurang_kuitansi">Tanpa Kuitansi</button>
+          <button type="button" class="preset-btn" data-preset="kosong_semua">Kuitansi &amp; Anggaran Kosong</button>
+          <button type="button" class="preset-btn" data-preset="bypass">Bypass Supervisor</button>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- KIRI: FORM PEMOHON -->
+          <div class="glass-panel">
+            <div class="panel-head">
+              <h2>Pengajuan Klaim</h2>
+              <span class="badge-soft">Pemohon</span>
+            </div>
+
+            <form id="employeeForm" class="ios-form">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="applicantName" class="form-field__label">Nama Pemohon</label>
+                  <input type="text" id="applicantName" class="form-field__input" value="Budi Santoso" required />
+                </div>
+                <div class="form-field">
+                  <label for="amount" class="form-field__label">Total Biaya (EUR)</label>
+                  <input type="number" id="amount" class="form-field__input" value="320" min="1" max="10000" step="0.5" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="tripPurpose" class="form-field__label">Tujuan Perjalanan</label>
+                <input type="text" id="tripPurpose" class="form-field__input" value="Kunjungan Klien &amp; Rapat Koordinasi" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="budgetNumber" class="form-field__label">Kode Anggaran</label>
+                  <input type="text" id="budgetNumber" class="form-field__input" value="BUDGET-86566" placeholder="BUDGET-86566" />
+                </div>
+                <div class="form-field form-field--select">
+                  <label for="approvalRoute" class="form-field__label">Kirim Persetujuan Ke</label>
+                  <select id="approvalRoute" class="form-field__select">
+                    <option value="sop_admin" selected>Travel Administration (SOP)</option>
+                    <option value="direct_spv">Langsung ke Supervisor</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="attach-group">
+                <span class="form-field__label">Lampiran</span>
+                <label class="check-item">
+                  <input type="checkbox" id="hasReceipts" />
+                  <span>Bukti kuitansi / nota perjalanan</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="hasLetter" checked />
+                  <span>Surat tugas perjalanan dinas</span>
+                </label>
+              </div>
+
+              <button type="submit" id="submitBtn" class="submit-btn">
+                <span class="btn-text">Ajukan Deklarasi</span>
+                <span class="submit-btn__arrow" aria-hidden="true">&rarr;</span>
+                <span class="spinner hidden" id="loadingSpinner"></span>
+              </button>
+            </form>
+
+            <!-- Hasil untuk Pemohon -->
+            <div id="userFeedbackArea" class="user-feedback hidden">
+              <div id="userStatusCard" class="user-status-card">
+                <div class="user-status-top">
+                  <span id="userStatusIcon" class="status-glyph" aria-hidden="true"></span>
+                  <div class="user-status-copy">
+                    <h3 id="userStatusHeadline">-</h3>
+                    <p id="userStatusMsg">-</p>
+                  </div>
+                </div>
+
+                <div id="userFixSection" class="user-fix-section hidden">
+                  <h4>Catatan kelengkapan &amp; SOP</h4>
+                  <ul id="userFixList" class="fix-list"></ul>
+
+                  <div class="advisory-note">
+                    <div id="userLlmFriendly" class="prose-content"></div>
+                  </div>
+
+                  <button type="button" id="quickFixUserBtn" class="secondary-pill-btn">
+                    Lengkapi &amp; Ajukan Ulang
+                  </button>
+                </div>
+
+                <p id="userNextStep" class="user-next-step"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KANAN: MONITOR PROSES & ADMIN -->
+          <aside class="glass-panel" aria-label="Monitor Proses RPA">
+            <div class="panel-head">
+              <h2>Monitor Proses</h2>
+              <span class="badge-dark">Causal-Only &amp; Admin</span>
+            </div>
+
+            <div id="monitorEmpty" class="monitor-empty">
+              <p>Belum ada pengajuan. Kirim formulir di sebelah kiri untuk memantau proses.</p>
+            </div>
+
+            <div id="monitorContent" class="monitor-content hidden">
+              <!-- Ringkasan Metrik -->
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label">Potensi Deviasi</span>
+                  <strong id="monProb" class="kpi-value">0%</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Threshold RPA</span>
+                  <strong id="monStation" class="kpi-value kpi-value--md">15%</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Klasifikasi</span>
+                  <strong id="monBnScore" class="kpi-value kpi-value--sm">-</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Arah RPA</span>
+                  <strong id="monPathway" class="kpi-value kpi-value--sm">-</strong>
+                </div>
+              </div>
+
+              <!-- 1. Tahapan Proses -->
+              <div class="monitor-section">
+                <h3 class="monitor-section__title">Alur RPA Pre-Validation (Causal-Only)</h3>
+                <div id="pipelineSteps" class="trace-list"></div>
+              </div>
+
+              <!-- 2. SHAP -->
+              <div class="monitor-section">
+                <div class="monitor-section__head">
+                  <h3 class="monitor-section__title">Kontribusi Fitur SHAP (Non-Kausal)</h3>
+                  <div class="shap-legend">
+                    <span><i class="legend-swatch risk"></i>&uarr; Skor Deviasi</span>
+                    <span><i class="legend-swatch safe"></i>&darr; Skor Deviasi</span>
+                  </div>
+                </div>
+                <div id="shapBarsList" class="shap-bars-list"></div>
+              </div>
+
+              <!-- 3. Detail Reasoning -->
+              <details class="ios-details">
+                <summary>
+                  <span>Detail Feedback (<span id="monProviderTag">Offline</span>)</span>
+                  <span class="details-chevron" aria-hidden="true">+</span>
+                </summary>
+                <div id="monLlmFull" class="prose-content details-body"></div>
+              </details>
+
+              <!-- 4. Antrean Admin -->
+              <div class="monitor-section" style="margin-bottom: 0;">
+                <h3 class="monitor-section__title">Antrean Admin</h3>
+                <div class="table-wrap">
+                  <table class="ios-table ios-table--compact">
+                    <thead>
+                      <tr>
+                        <th>Jam</th>
+                        <th>Pemohon</th>
+                        <th>Model</th>
+                        <th>Skor</th>
+                        <th>Rute RPA</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminQueueBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: DATA UJI BPI 2020 (CHRONOLOGICAL TEST SET 10%)
+         ================================================================ -->
+    <section id="dataset-view" class="view-section">
+      <div class="container">
+        <div class="dataset-toolbar">
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="pill active" data-filter="all">Semua</button>
+            <button type="button" class="pill" data-filter="error">Aktual: Deviasi SOP</button>
+            <button type="button" class="pill" data-filter="safe">Aktual: Patuh SOP</button>
+          </div>
+          <span class="muted-meta" id="caseCountInfo">Memuat...</span>
+        </div>
+
+        <div class="glass-panel glass-panel--table">
+          <div class="table-wrap">
+            <table class="ios-table">
+              <thead>
+                <tr>
+                  <th>Case ID</th>
+                  <th>Role</th>
+                  <th>Konteks Prefix 1</th>
+                  <th>Biaya</th>
+                  <th>Aktual</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="casesTableBody">
+                <tr><td colspan="6" class="center-cell">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="realCaseResultCard" class="glass-panel result-panel hidden">
+          <div class="panel-head">
+            <h3 id="realCaseHeading">Hasil Evaluasi</h3>
+            <span id="realActualBadge" class="status-tag">-</span>
+          </div>
+          <div id="realResultBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PENGATURAN -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-sheet__head">
+        <h3 id="settingsModalTitle">Pengaturan</h3>
+        <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="modal-sheet__body">
+        <div class="form-field form-field--select">
+          <label for="llmProvider" class="form-field__label">Engine Feedback</label>
+          <select id="llmProvider" class="form-field__select">
+            <option value="offline_smart" selected>Offline (Berbasis SHAP)</option>
+            <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+            <option value="openai_compat">OpenAI / Ollama Lokal</option>
+          </select>
+        </div>
+
+        <div id="apiKeyGroup" class="form-field hidden">
+          <label for="llmApiKey" class="form-field__label">API Key</label>
+          <input type="password" id="llmApiKey" class="form-field__input" placeholder="Masukkan API Key" />
+        </div>
+
+        <div id="ollamaGroup" class="form-row hidden">
+          <div class="form-field">
+            <label for="llmBaseUrl" class="form-field__label">Base URL</label>
+            <input type="text" id="llmBaseUrl" class="form-field__input" value="http://localhost:11434/v1" />
+          </div>
+          <div class="form-field">
+            <label for="llmModelName" class="form-field__label">Model</label>
+            <input type="text" id="llmModelName" class="form-field__input" value="llama3" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="rpaThreshold" class="form-field__label">
+            Threshold Screening RPA (Terkunci dari Validation): <strong id="thresholdVal">12%</strong>
+          </label>
+          <input type="range" id="rpaThreshold" class="ios-range" min="0.05" max="0.60" step="0.01" value="0.12" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="pill" data-th-preset="0.12">0.12 (Rec &ge; 0.60)</button>
+            <button type="button" class="pill" data-th-preset="0.19">0.19 (Val F1-Opt)</button>
+            <button type="button" class="pill" data-th-preset="0.50">0.50 (Default)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-sheet__foot">
+        <button type="button" class="submit-btn" id="saveSettingsBtn">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

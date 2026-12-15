@@ -1,0 +1,4 @@
+model,data_test,n,positif,roc_auc,pr_auc,threshold,flag_rate,precision,recall
+v2: dilatih ulang tanpa artefak,test tanpa artefak,986,97,0.5518,0.1327,0.12,0.4554,0.1047,0.4845
+Tahap 3 asli (chronological .pkl),test penuh (seperti notebook),1036,147,0.6979,0.5233,0.15,0.2201,0.3377,0.5238
+Tahap 3 asli (chronological .pkl),test tanpa artefak,986,97,0.5421,0.1284,0.15,0.1805,0.1517,0.2784

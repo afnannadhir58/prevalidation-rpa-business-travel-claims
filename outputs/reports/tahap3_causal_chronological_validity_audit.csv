@@ -1,0 +1,4 @@
+partisi,jumlah_kasus_awal,dikeluarkan_belum_selesai_cutoff,dikeluarkan_artefak_amount_le0,jumlah_kasus_final,proporsi_deviasi_sop_pct,rentang_ts_start,rentang_ts_end,overlap_setelah_filter
+Training (70% Awal),7250,190,284,6776,38.39,2017-01-09 08:49:50 UTC s.d. 2018-08-13 11:46:14 UTC,2017-01-10 12:41:35 UTC s.d. 2018-08-13 15:31:10 UTC,0
+Validation (20% Tengah),2071,247,98,1726,8.0,2018-08-15 12:14:45 UTC s.d. 2018-11-16 10:37:36 UTC,2018-08-17 08:18:46 UTC s.d. 2018-11-16 10:37:36 UTC,0
+Testing (10% Akhir — Terkunci),1036,0,50,986,9.84,2018-11-17 13:58:56 UTC s.d. 2018-12-27 15:01:15 UTC,2018-11-19 10:04:48 UTC s.d. 2019-01-07 16:31:12 UTC,0

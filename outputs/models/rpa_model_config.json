@@ -1,0 +1,60 @@
+{
+  "model_file": "xgboost_model_prefix_1_historical_chronological.pkl",
+  "history_file": "history_cases.csv",
+  "target": "sop_deviation (1 = potensi deviasi terhadap varian SOP ideal)",
+  "split_strategy": "chronological_strict_cutoff_tanpa_artefak_amount",
+  "recommended_threshold": 0.12,
+  "threshold_policy": "val_recall_60 (dikunci di validation set)",
+  "locked_thresholds": {
+    "default_050": 0.5,
+    "val_f1_opt": 0.19,
+    "val_f2_opt": 0.11,
+    "val_recall_60": 0.12,
+    "val_recall_70": 0.1,
+    "val_recall_80": 0.1
+  },
+  "feature_cols": [
+    "activity_1",
+    "role_1",
+    "resource_1",
+    "submit_dow_cat",
+    "submit_month_cat",
+    "amount",
+    "log_amount",
+    "submit_hour",
+    "submit_dayofweek",
+    "submit_month",
+    "is_fri_wknd_submit",
+    "hours_to_next_batch1",
+    "hours_to_next_batch2",
+    "hist_sub_count_7d",
+    "hist_sub_count_30d",
+    "hist_active_wip_count",
+    "hist_amount_ratio_30d",
+    "hist_past_dev_rate_30d",
+    "hist_past_dev_rate_90d"
+  ],
+  "categorical_cols": [
+    "activity_1",
+    "role_1",
+    "resource_1",
+    "submit_dow_cat",
+    "submit_month_cat"
+  ],
+  "numerical_cols": [
+    "amount",
+    "log_amount",
+    "submit_hour",
+    "submit_dayofweek",
+    "submit_month",
+    "is_fri_wknd_submit",
+    "hours_to_next_batch1",
+    "hours_to_next_batch2",
+    "hist_sub_count_7d",
+    "hist_sub_count_30d",
+    "hist_active_wip_count",
+    "hist_amount_ratio_30d",
+    "hist_past_dev_rate_30d",
+    "hist_past_dev_rate_90d"
+  ]
+}

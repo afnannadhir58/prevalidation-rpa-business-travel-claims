@@ -1,0 +1,13 @@
+cakupan_data,skema_split,eksperimen,train_n,val_n,test_n,best_iter,val_roc_auc,val_pr_auc,test_roc_auc,test_pr_auc
+Full 2017–2018 (10.357 kasus),Stratified (70/20/10),Eksperimen A — Baseline,6940,1984,993,98,0.5881,0.3999,0.5397,0.3325
+Full 2017–2018 (10.357 kasus),Stratified (70/20/10),Eksperimen B — SOP Enhanced,6940,1984,993,96,0.5836,0.396,0.5357,0.337
+Full 2017–2018 (10.357 kasus),Stratified (70/20/10),Eksperimen C — Historical (Causal-Only),6940,1984,993,84,0.9047,0.8877,0.9184,0.9059
+Full 2017–2018 (10.357 kasus),Strict Cutoff Chronological,Eksperimen A — Baseline,6776,1726,986,13,0.5315,0.0923,0.5079,0.1006
+Full 2017–2018 (10.357 kasus),Strict Cutoff Chronological,Eksperimen B — SOP Enhanced,6776,1726,986,0,0.5,0.08,0.5,0.0984
+Full 2017–2018 (10.357 kasus),Strict Cutoff Chronological,Eksperimen C — Historical (Causal-Only),6776,1726,986,52,0.6784,0.1646,0.5674,0.1381
+Rezim Aktif 2018 Saja (8.119 kasus),Stratified (70/20/10),Eksperimen A — Baseline,5436,1560,775,47,0.6619,0.2303,0.6222,0.1668
+Rezim Aktif 2018 Saja (8.119 kasus),Stratified (70/20/10),Eksperimen B — SOP Enhanced,5436,1560,775,44,0.6595,0.2242,0.6205,0.1649
+Rezim Aktif 2018 Saja (8.119 kasus),Stratified (70/20/10),Eksperimen C — Historical (Causal-Only),5436,1560,775,7,0.6551,0.2043,0.5921,0.1423
+Rezim Aktif 2018 Saja (8.119 kasus),Strict Cutoff Chronological,Eksperimen A — Baseline,5206,1289,777,14,0.6499,0.1505,0.5967,0.1449
+Rezim Aktif 2018 Saja (8.119 kasus),Strict Cutoff Chronological,Eksperimen B — SOP Enhanced,5206,1289,777,18,0.6368,0.1479,0.6274,0.1541
+Rezim Aktif 2018 Saja (8.119 kasus),Strict Cutoff Chronological,Eksperimen C — Historical (Causal-Only),5206,1289,777,5,0.6365,0.1214,0.5066,0.1034

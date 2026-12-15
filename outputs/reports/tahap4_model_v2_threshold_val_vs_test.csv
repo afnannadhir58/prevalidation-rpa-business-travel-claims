@@ -1,0 +1,7 @@
+policy_key,kebijakan_threshold,locked_threshold_val,val_roc_auc,val_pr_auc,val_recall,val_precision,val_f1,val_f2,val_fpr,val_flag_rate,val_tn,val_fp,val_fn,val_tp,test_roc_auc,test_pr_auc,test_recall,test_precision,test_f1,test_f2,test_fpr,test_flag_rate,test_tn,test_fp,test_fn,test_tp
+default_050,Baseline Default (Threshold 0.50),0.5,0.6796,0.1631,0.0,0.0,0.0,0.0,0.0,0.0,1588,0,138,0,0.5518,0.1327,0.0,0.0,0.0,0.0,0.0,0.0,889,0,97,0
+val_f1_opt,Validation F1-Optimal,0.18,0.6796,0.1631,0.2971,0.1889,0.231,0.2666,0.1108,0.1257,1412,176,97,41,0.5518,0.1327,0.1753,0.1635,0.1692,0.1728,0.0979,0.1055,802,87,80,17
+val_f2_opt,Validation F2-Optimal (Recall 2x),0.11,0.6796,0.1631,0.6667,0.1271,0.2135,0.3605,0.398,0.4195,956,632,46,92,0.5518,0.1327,0.5258,0.1054,0.1756,0.2924,0.4871,0.4909,456,433,46,51
+val_recall_60,Validation Target Recall >= 0.60,0.12,0.6796,0.1631,0.6014,0.1358,0.2216,0.3568,0.3325,0.354,1060,528,55,83,0.5518,0.1327,0.4845,0.1047,0.1722,0.2808,0.4522,0.4554,487,402,50,47
+val_recall_70,Validation Target Recall >= 0.70,0.1,0.6796,0.1631,1.0,0.08,0.1481,0.3029,1.0,1.0,0,1588,0,138,0.5518,0.1327,1.0,0.0984,0.1791,0.353,1.0,1.0,0,889,0,97
+val_recall_80,Validation Target Recall >= 0.80,0.1,0.6796,0.1631,1.0,0.08,0.1481,0.3029,1.0,1.0,0,1588,0,138,0.5518,0.1327,1.0,0.0984,0.1791,0.353,1.0,1.0,0,889,0,97

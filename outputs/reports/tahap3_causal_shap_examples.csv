@@ -1,0 +1,6 @@
+case_id,prob_deviasi_sop,locked_threshold,rute_rpa,aktual_sop_deviation,top3_kontribusi_positif_shap
+declaration137512,0.2756,0.12,Terindikasi Potensi Deviasi SOP — Arahkan untuk Pemeriksaan Admin,0,Nominal Klaim Deklarasi (Amount EUR) (+0.241) | Rasio Nominal Klaim vs Median 30 Hari Terakhir (+0.239) | Skala Logaritmik Nominal Klaim (Amount) (+0.110)
+declaration142987,0.2688,0.12,Terindikasi Potensi Deviasi SOP — Arahkan untuk Pemeriksaan Admin,0,Nominal Klaim Deklarasi (Amount EUR) (+0.241) | Rasio Nominal Klaim vs Median 30 Hari Terakhir (+0.226) | Skala Logaritmik Nominal Klaim (Amount) (+0.110)
+declaration138983,0.2688,0.12,Terindikasi Potensi Deviasi SOP — Arahkan untuk Pemeriksaan Admin,0,Nominal Klaim Deklarasi (Amount EUR) (+0.241) | Rasio Nominal Klaim vs Median 30 Hari Terakhir (+0.226) | Skala Logaritmik Nominal Klaim (Amount) (+0.110)
+declaration143236,0.1013,0.12,Tidak Terindikasi Deviasi SOP — Lanjutkan ke Approval Admin,0,Kategori Bulan Pengajuan: M_1 (+0.036) | Bulan Pengajuan (+0.015)
+declaration129520,0.1013,0.12,Tidak Terindikasi Deviasi SOP — Lanjutkan ke Approval Admin,0,Kategori Bulan Pengajuan: M_1 (+0.036) | Bulan Pengajuan (+0.015)

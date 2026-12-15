@@ -1,0 +1,7 @@
+skema_split,eksperimen,kode,fitur_mentah,fitur_ohe,best_iteration,optimal_threshold,train_f1,val_f1,test_accuracy,test_precision,test_recall,test_f1_score,test_roc_auc,test_pr_auc,overfitting_gap_f1,status_generalisasi
+Stratified (70/20/10),Eksperimen A — Baseline,A_Baseline,13,31,317,0.39,0.4926,0.4222,0.5448,0.3282,0.5085,0.3989,0.55,0.3471,0.0937,Perlu Perhatian
+Stratified (70/20/10),Eksperimen B — SOP Enhanced,B_SOP_Enhanced,14,32,162,0.39,0.4732,0.416,0.5408,0.3239,0.5017,0.3936,0.5418,0.3459,0.0796,Perlu Perhatian
+Stratified (70/20/10),Eksperimen C — Historical (Causal-Only),C_Historical_Enhanced,19,37,215,0.47,0.8417,0.8247,0.9164,0.9492,0.7593,0.8437,0.9147,0.9038,0.002,Bebas Overfitting (Gap < 1%)
+Chronological (70/20/10 — eval_metric=aucpr),Eksperimen A — Baseline,A_Baseline,13,31,10,0.56,0.1496,0.0,0.4097,0.1018,0.6392,0.1756,0.5489,0.1251,0.026,Terkontrol (Gap < 5%)
+Chronological (70/20/10 — eval_metric=aucpr),Eksperimen B — SOP Enhanced,B_SOP_Enhanced,14,32,66,0.5,0.4958,0.1588,0.0984,0.0984,1.0,0.1791,0.5262,0.1022,0.3167,Perlu Perhatian
+Chronological (70/20/10 — eval_metric=aucpr),Eksperimen C — Historical (Causal-Only),C_Historical_Enhanced,19,37,57,0.19,0.8308,0.2339,0.8185,0.1639,0.2062,0.1826,0.5303,0.1256,0.6482,Perlu Perhatian
